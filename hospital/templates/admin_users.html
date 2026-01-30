@@ -1,0 +1,635 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - HMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* Sidebar Styles for Desktop */
+        @media (min-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+                padding-top: 1rem;
+                background: white;
+                border-right: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .main-content {
+                margin-left: 280px;
+            }
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Custom Styles for User Management Tabs */
+        #userTabs .nav-link {
+            border-bottom: 2px solid transparent;
+            color: #6c757d;
+            /* text-muted */
+            transition: all 0.3s ease;
+        }
+
+        #userTabs .nav-link:hover {
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        #userTabs .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color) !important;
+            background: transparent !important;
+        }
+    </style>
+</head>
+
+<body class="bg-light" x-data>
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-light bg-white d-lg-none border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary"></i> <span class="fw-bold text-primary">BetaCMS</span>
+            </a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold text-primary"><i class="fas fa-heartbeat me-2"></i>HMS</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+            <!-- Desktop Logo -->
+            <div class="d-none d-lg-flex align-items-center gap-2 px-4 mb-4">
+                <i class="fas fa-heartbeat text-primary fa-2x"></i>
+                <h4 class="fw-bold text-primary mb-0">BetaCMS</h4>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                        <i class="fas fa-tachometer-alt me-2"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_emergency' %}" class="nav-link">
+                        <i class="fas fa-chart-pie me-2"></i> Emergency Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_leave_management' %}" class="nav-link">
+                        <i class="fas fa-calendar-times me-2"></i> Leave Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_users' %}" class="nav-link active">
+                        <i class="fas fa-users-cog me-2"></i> User Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_appointments' %}" class="nav-link">
+                        <i class="fas fa-calendar-alt me-2"></i> All Appointments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_doctor_schedule_list' %}" class="nav-link">
+                        <i class="fas fa-clock me-2"></i> Doctor Schedules
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_reports' %}" class="nav-link">
+                        <i class="fas fa-chart-line me-2"></i> Reports & Logs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_backup' %}" class="nav-link">
+                        <i class="fas fa-database me-2"></i> Backup Center
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_settings' %}" class="nav-link">
+                        <i class="fas fa-cogs me-2"></i> Settings
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-auto p-4 border-top">
+                <a href="{% url 'logout' %}"
+                    class="d-flex align-items-center text-danger text-decoration-none bg-danger-subtle p-3 rounded-3">
+                    <i class="fas fa-sign-out-alt me-3"></i>
+                    <span class="fw-bold">Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content min-vh-100 pt-5 pt-lg-0">
+        <div class="container-fluid p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                <div class="d-flex align-items-center gap-3">
+                    <h2 class="fw-bold mb-0">User Management</h2>
+
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <button class="btn btn-light position-relative rounded-circle shadow-sm" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"
+                            style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                            {% if notifications %}
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                                <span class="visually-hidden">Alerts</span>
+                            </span>
+                            {% endif %}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-0"
+                            style="width: 350px; max-height: 400px; overflow-y: auto;">
+                            <li
+                                class="p-3 bg-danger text-white fw-bold d-flex justify-content-between align-items-center">
+                                <span>Emergency Alerts</span>
+                                <small style="opacity: 0.8">{{ notifications.count|default:"0" }} Active</small>
+                            </li>
+                            {% if notifications %}
+                            {% for case in notifications %}
+                            <li>
+                                <a class="dropdown-item p-3 border-bottom d-flex gap-3 align-items-start" href="#">
+                                    <div class="rounded-circle bg-danger-subtle p-2 d-flex align-items-center justify-content-center"
+                                        style="width: 32px; height: 32px; flex-shrink: 0;">
+                                        <i class="fas fa-heart-broken text-danger"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-1 text-wrap fw-bold text-danger" style="font-size: 0.9rem;">
+                                            Emergency #{{ case.case_id }}
+                                        </p>
+                                        <div class="mb-1">
+                                            <span class="badge bg-danger">Triage: {{ case.triage_level }}</span>
+                                        </div>
+                                        <small class="text-dark d-block text-wrap fw-semibold">
+                                            {{ case.primary_concern }}
+                                        </small>
+                                        <small class="text-muted d-block text-wrap">
+                                            Patient: {{ case.patient.full_name }}
+                                        </small>
+                                        <div class="text-secondary mt-1" style="font-size: 0.75rem;">
+                                            <i class="far fa-clock me-1"></i> {{ case.created_at|timesince }} ago
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% endfor %}
+                            {% else %}
+                            <li class="p-4 text-center text-muted">
+                                <i class="fas fa-check-circle fa-2x mb-2 text-success opacity-50"></i>
+                                <p class="mb-0 small">No active emergencies</p>
+                            </li>
+                            {% endif %}
+                            <li><a class="dropdown-item text-center p-2 text-primary small fw-bold"
+                                    href="{% url 'admin_emergency' %}">Manage Emergencies</a></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-2 rounded-circle shadow-sm">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=333&color=fff"
+                            class="rounded-circle" width="40" height="40" alt="User">
+                    </div>
+                    <div class="d-none d-md-block text-end">
+                        <small class="d-block fw-bold text-dark">Administrator</small>
+                        <a href="{% url 'logout' %}" class="text-danger small text-decoration-none">Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Summary (Optional, but good for UX) -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm p-4 bg-white h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold">Doctors</small>
+                                <h2 class="fw-bold mb-0 text-dark">{{ doctors.count }}</h2>
+                            </div>
+                            <div class="text-primary opacity-50">
+                                <i class="fas fa-user-md fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm p-4 bg-white h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold">Patients</small>
+                                <h2 class="fw-bold mb-0 text-dark">{{ patients.count }}</h2>
+                            </div>
+                            <div class="text-success opacity-50">
+                                <i class="fas fa-user-injured fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm p-4 bg-white h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold">Lab Staff</small>
+                                <h2 class="fw-bold mb-0 text-dark">{{ lab_techs.count }}</h2>
+                            </div>
+                            <div class="text-info opacity-50">
+                                <i class="fas fa-flask fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm p-4 bg-white h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold">Other Staff</small>
+                                <h2 class="fw-bold mb-0 text-dark">{{ staff_list.count }}</h2>
+                            </div>
+                            <div class="text-warning opacity-50">
+                                <i class="fas fa-user-tie fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white pt-3 px-4 border-0">
+                    <ul class="nav nav-tabs card-header-tabs border-bottom-0 gap-3" id="userTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold border-0 bg-transparent py-3" id="doctors-tab"
+                                data-bs-toggle="tab" data-bs-target="#doctors" type="button" role="tab"
+                                aria-controls="doctors" aria-selected="true">Doctors</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold border-0 bg-transparent py-3 text-muted" id="patients-tab"
+                                data-bs-toggle="tab" data-bs-target="#patients" type="button" role="tab"
+                                aria-controls="patients" aria-selected="false">Patients</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold border-0 bg-transparent py-3 text-muted" id="labtechs-tab"
+                                data-bs-toggle="tab" data-bs-target="#labtechs" type="button" role="tab"
+                                aria-controls="labtechs" aria-selected="false">Lab Technicians</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold border-0 bg-transparent py-3 text-muted" id="staff-tab"
+                                data-bs-toggle="tab" data-bs-target="#staff" type="button" role="tab"
+                                aria-controls="staff" aria-selected="false">Support Staff</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="tab-content" id="userTabsContent">
+
+                        <!-- DOCTORS TAB -->
+                        <div class="tab-pane fade show active" id="doctors" role="tabpanel"
+                            aria-labelledby="doctors-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-white border-bottom">
+                                        <tr>
+                                            <th class="ps-4 py-3 bg-white text-dark">Name</th>
+                                            <th class="py-3 bg-white text-dark">Email</th>
+                                            <th class="py-3 bg-white text-dark">Department</th>
+                                            <th class="py-3 bg-white text-dark">Specialization</th>
+                                            <th class="py-3 bg-white text-dark">Status</th>
+                                            <th class="text-end pe-4 py-3 bg-white text-dark">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for doc in doctors %}
+                                        <tr>
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-primary-subtle rounded-circle p-2 text-primary d-flex align-items-center justify-content-center"
+                                                        style="width: 40px; height: 40px;">
+                                                        <i class="fas fa-user-md"></i>
+                                                    </div>
+                                                    <span class="fw-semibold text-dark">{{ doc.full_name }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 text-muted">{{ doc.user.email }}</td>
+                                            <td class="py-3">
+                                                <span
+                                                    class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2 fw-medium">
+                                                    {% if doc.department %}
+                                                    {{ doc.department.name }}
+                                                    {% elif doc.specialization %}
+                                                    {{ doc.specialization }}
+                                                    {% else %}
+                                                    General
+                                                    {% endif %}
+                                                </span>
+                                            </td>
+                                            <td class="py-3 text-muted">{{ doc.specialization }}</td>
+                                            <td class="py-3">
+                                                {% if doc.user.status == 'Active' %}
+                                                <span
+                                                    class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Active</span>
+                                                {% else %}
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end pe-4 py-3">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a href="{% url 'toggle_user_status' doc.user.user_id %}"
+                                                        class="btn btn-sm btn-icon {% if doc.user.status == 'Active' %}btn-outline-warning{% else %}btn-outline-success{% endif %} rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Toggle Status">
+                                                        <i class="fas {% if doc.user.status == 'Active' %}fa-ban{% else %}fa-check{% endif %}"
+                                                            style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'edit_doctor' doc.doctor_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-primary rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Edit">
+                                                        <i class="fas fa-edit" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'delete_user' doc.user.user_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-danger rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        onclick="return confirm('Are you sure you want to delete this doctor? This cannot be undone.')"
+                                                        title="Delete">
+                                                        <i class="fas fa-trash-alt" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted">No doctors found.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PATIENTS TAB -->
+                        <div class="tab-pane fade" id="patients" role="tabpanel" aria-labelledby="patients-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-white border-bottom">
+                                        <tr>
+                                            <th class="ps-4 py-3 bg-white text-dark">Name</th>
+                                            <th class="py-3 bg-white text-dark">Email</th>
+                                            <th class="py-3 bg-white text-dark">Phone</th>
+                                            <th class="py-3 bg-white text-dark">City</th>
+                                            <th class="py-3 bg-white text-dark">Status</th>
+                                            <th class="text-end pe-4 py-3 bg-white text-dark">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for pat in patients %}
+                                        <tr>
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-success-subtle rounded-circle p-2 text-success d-flex align-items-center justify-content-center"
+                                                        style="width: 40px; height: 40px;">
+                                                        <i class="fas fa-user-injured"></i>
+                                                    </div>
+                                                    <span class="fw-semibold text-dark">{{ pat.full_name }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 text-muted">{{ pat.user.email }}</td>
+                                            <td class="py-3 text-muted">{{ pat.phone }}</td>
+                                            <td class="py-3 text-muted">{{ pat.address|truncatechars:20 }}</td>
+                                            <td class="py-3">
+                                                {% if pat.user.status == 'Active' %}
+                                                <span
+                                                    class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Active</span>
+                                                {% else %}
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end pe-4 py-3">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a href="{% url 'toggle_user_status' pat.user.user_id %}"
+                                                        class="btn btn-sm btn-icon {% if pat.user.status == 'Active' %}btn-outline-warning{% else %}btn-outline-success{% endif %} rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Toggle Status">
+                                                        <i class="fas {% if pat.user.status == 'Active' %}fa-ban{% else %}fa-check{% endif %}"
+                                                            style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'edit_patient' pat.patient_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-primary rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Edit">
+                                                        <i class="fas fa-edit" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'delete_user' pat.user.user_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-danger rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        onclick="return confirm('Are you sure you want to delete this patient? This cannot be undone.')"
+                                                        title="Delete">
+                                                        <i class="fas fa-trash-alt" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted">No patients found.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- LAB TECHS TAB -->
+                        <div class="tab-pane fade" id="labtechs" role="tabpanel" aria-labelledby="labtechs-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-white border-bottom">
+                                        <tr>
+                                            <th class="ps-4 py-3 bg-white text-dark">Name</th>
+                                            <th class="py-3 bg-white text-dark">Email</th>
+                                            <th class="py-3 bg-white text-dark">Phone</th>
+                                            <th class="py-3 bg-white text-dark">Status</th>
+                                            <th class="text-end pe-4 py-3 bg-white text-dark">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for tech in lab_techs %}
+                                        <tr>
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-info-subtle rounded-circle p-2 text-info d-flex align-items-center justify-content-center"
+                                                        style="width: 40px; height: 40px;">
+                                                        <i class="fas fa-flask"></i>
+                                                    </div>
+                                                    <span class="fw-semibold text-dark">{{ tech.full_name }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 text-muted">{{ tech.user.email }}</td>
+                                            <td class="py-3 text-muted">{{ tech.phone }}</td>
+                                            <td class="py-3">
+                                                {% if tech.user.status == 'Active' %}
+                                                <span
+                                                    class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Active</span>
+                                                {% else %}
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end pe-4 py-3">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a href="{% url 'toggle_user_status' tech.user.user_id %}"
+                                                        class="btn btn-sm btn-icon {% if tech.user.status == 'Active' %}btn-outline-warning{% else %}btn-outline-success{% endif %} rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Toggle Status">
+                                                        <i class="fas {% if tech.user.status == 'Active' %}fa-ban{% else %}fa-check{% endif %}"
+                                                            style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'edit_lab_tech' tech.lab_tech_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-primary rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Edit">
+                                                        <i class="fas fa-edit" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'delete_user' tech.user.user_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-danger rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        onclick="return confirm('Are you sure you want to delete this staff member?')"
+                                                        title="Delete">
+                                                        <i class="fas fa-trash-alt" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center py-4 text-muted">No lab technicians
+                                                found.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- STAFF TAB -->
+                        <div class="tab-pane fade" id="staff" role="tabpanel" aria-labelledby="staff-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-white border-bottom">
+                                        <tr>
+                                            <th class="ps-4 py-3 bg-white text-dark">Name</th>
+                                            <th class="py-3 bg-white text-dark">Email</th>
+                                            <th class="py-3 bg-white text-dark">Phone</th>
+                                            <th class="py-3 bg-white text-dark">Status</th>
+                                            <th class="text-end pe-4 py-3 bg-white text-dark">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for s in staff_list %}
+                                        <tr>
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-warning-subtle rounded-circle p-2 text-warning d-flex align-items-center justify-content-center"
+                                                        style="width: 40px; height: 40px;">
+                                                        <i class="fas fa-user-tie"></i>
+                                                    </div>
+                                                    <span class="fw-semibold text-dark">{{ s.full_name }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 text-muted">{{ s.user.email }}</td>
+                                            <td class="py-3 text-muted">{{ s.phone }}</td>
+                                            <td class="py-3">
+                                                {% if s.status == 'Active' %}
+                                                <span
+                                                    class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Active</span>
+                                                {% else %}
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end pe-4 py-3">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a href="{% url 'toggle_user_status' s.user.user_id %}"
+                                                        class="btn btn-sm btn-icon {% if s.user.status == 'Active' %}btn-outline-warning{% else %}btn-outline-success{% endif %} rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Toggle Status">
+                                                        <i class="fas {% if s.user.status == 'Active' %}fa-ban{% else %}fa-check{% endif %}"
+                                                            style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'edit_staff' s.staff_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-primary rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        title="Edit">
+                                                        <i class="fas fa-edit" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                    <a href="{% url 'delete_user' s.user.user_id %}"
+                                                        class="btn btn-sm btn-icon btn-outline-danger rounded-circle"
+                                                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+                                                        onclick="return confirm('Are you sure you want to delete this staff member?')"
+                                                        title="Delete">
+                                                        <i class="fas fa-trash-alt" style="font-size: 0.8rem;"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted">No other staff found.
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

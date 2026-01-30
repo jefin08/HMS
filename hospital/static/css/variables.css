@@ -1,0 +1,28 @@
+:root {
+    /* Colors */
+    --primary: #00bcd4;
+    /* Medical Cyan */
+    --primary-dark: #0097a7;
+    --secondary: #0d47a1;
+    /* Deep Blue */
+    --accent: #ff4081;
+    /* Pink accent */
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --bg-light: #f5fafd;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+
+    /* Fonts */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.3s ease;
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Features Overview - BetaCMS</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="static/css/theme.css">
+
+    <style>
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+        }
+
+        .module-card {
+            transition: transform 0.2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fas fa-heartbeat fa-lg"></i>
+                <span class="fw-bold">BetaCMS <span class="badge bg-white text-primary ms-2">Docs</span></span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="text-center mb-5 animate-fade-up">
+            <h1 class="display-5 fw-bold text-dark">System Features</h1>
+            <p class="lead text-muted">Comprehensive breakdown of modules and capabilities.</p>
+        </div>
+
+        <div class="row g-4" data-masonry='{"percentPosition": true }'>
+
+            <!-- Patient Module -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm module-card animate-fade-up">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="feature-icon bg-info-subtle text-info mb-3">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <h4 class="fw-bold">Patient Portal</h4>
+                        <span class="badge bg-light text-dark border">User Facing</span>
+                    </div>
+                    <div class="card-body px-4">
+                        <div class="accordion accordion-flush" id="accPatient">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#pat1">
+                                        Dashboard
+                                    </button>
+                                </h2>
+                                <div id="pat1" class="accordion-collapse collapse" data-bs-parent="#accPatient">
+                                    <div class="accordion-body small text-muted">
+                                        Overview of health stats, upcoming appointments, and quick actions.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#pat2">
+                                        Appointments
+                                    </button>
+                                </h2>
+                                <div id="pat2" class="accordion-collapse collapse" data-bs-parent="#accPatient">
+                                    <div class="accordion-body small text-muted">
+                                        Book new slots, view history, and cancel scheduled visits.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#pat3">
+                                        Medical Records
+                                    </button>
+                                </h2>
+                                <div id="pat3" class="accordion-collapse collapse" data-bs-parent="#accPatient">
+                                    <div class="accordion-body small text-muted">
+                                        Access digital prescriptions, diagnosis history, and doctor notes.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#pat4">
+                                        Payments
+                                    </button>
+                                </h2>
+                                <div id="pat4" class="accordion-collapse collapse" data-bs-parent="#accPatient">
+                                    <div class="accordion-body small text-muted">
+                                        View invoices and payment status for consultations and lab tests.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Module -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm module-card animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="feature-icon bg-primary-subtle text-primary mb-3">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="fw-bold">Doctor Portal</h4>
+                        <span class="badge bg-light text-dark border">Clinical Staff</span>
+                    </div>
+                    <div class="card-body px-4">
+                        <div class="accordion accordion-flush" id="accDoc">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#doc1">
+                                        Dashboard
+                                    </button>
+                                </h2>
+                                <div id="doc1" class="accordion-collapse collapse" data-bs-parent="#accDoc">
+                                    <div class="accordion-body small text-muted">
+                                        Daily schedule overview, total patient count, and revenue stats.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#doc2">
+                                        My Patients
+                                    </button>
+                                </h2>
+                                <div id="doc2" class="accordion-collapse collapse" data-bs-parent="#accDoc">
+                                    <div class="accordion-body small text-muted">
+                                        List of assigned patients with access to their full medical profiles.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#doc3">
+                                        Prescriptions
+                                    </button>
+                                </h2>
+                                <div id="doc3" class="accordion-collapse collapse" data-bs-parent="#accDoc">
+                                    <div class="accordion-body small text-muted">
+                                        Digital prescription writer with medication database and dosage instructions.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#doc4">
+                                        Lab Results
+                                    </button>
+                                </h2>
+                                <div id="doc4" class="accordion-collapse collapse" data-bs-parent="#accDoc">
+                                    <div class="accordion-body small text-muted">
+                                        Review completed lab test reports and diagnostics for patients.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reception Module (New) -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm module-card animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="feature-icon bg-warning-subtle text-warning mb-3">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                        <h4 class="fw-bold">Reception Desk</h4>
+                        <span class="badge bg-light text-dark border">Front Office</span>
+                    </div>
+                    <div class="card-body px-4">
+                        <div class="accordion accordion-flush" id="accRec">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#rec1">
+                                        Wait Queue
+                                    </button>
+                                </h2>
+                                <div id="rec1" class="accordion-collapse collapse" data-bs-parent="#accRec">
+                                    <div class="accordion-body small text-muted">
+                                        Real-time tracking of patients waiting in the lobby (Checked-in).
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#rec2">
+                                        Emergency Mode
+                                    </button>
+                                </h2>
+                                <div id="rec2" class="accordion-collapse collapse" data-bs-parent="#accRec">
+                                    <div class="accordion-body small text-muted">
+                                        One-click registration and auto-booking for urgent/emergency cases.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#rec3">
+                                        Check-In & Billing
+                                    </button>
+                                </h2>
+                                <div id="rec3" class="accordion-collapse collapse" data-bs-parent="#accRec">
+                                    <div class="accordion-body small text-muted">
+                                        Mark arrivals, manage payments, and handle invoice settlement.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#rec4">
+                                        Doctor Status
+                                    </button>
+                                </h2>
+                                <div id="rec4" class="accordion-collapse collapse" data-bs-parent="#accRec">
+                                    <div class="accordion-body small text-muted">
+                                        Live view of doctor availability (Available, Busy, In Surgery).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab Module -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm module-card animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="feature-icon bg-danger-subtle text-danger mb-3">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4 class="fw-bold">Laboratory</h4>
+                        <span class="badge bg-light text-dark border">Technical Staff</span>
+                    </div>
+                    <div class="card-body px-4">
+                        <div class="accordion accordion-flush" id="accLab">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#lab1">
+                                        Test Requests
+                                    </button>
+                                </h2>
+                                <div id="lab1" class="accordion-collapse collapse" data-bs-parent="#accLab">
+                                    <div class="accordion-body small text-muted">
+                                        Manage incoming test orders from doctors.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#lab2">
+                                        Result Upload
+                                    </button>
+                                </h2>
+                                <div id="lab2" class="accordion-collapse collapse" data-bs-parent="#accLab">
+                                    <div class="accordion-body small text-muted">
+                                        Interface to upload reports and mark tests as completed.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#lab3">
+                                        History
+                                    </button>
+                                </h2>
+                                <div id="lab3" class="accordion-collapse collapse" data-bs-parent="#accLab">
+                                    <div class="accordion-body small text-muted">
+                                        Archive of all processed lab tests.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Module -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm module-card animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <div class="feature-icon bg-secondary-subtle text-secondary mb-3">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h4 class="fw-bold">Administration</h4>
+                        <span class="badge bg-light text-dark border">Management</span>
+                    </div>
+                    <div class="card-body px-4">
+                        <div class="accordion accordion-flush" id="accAdmin">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#adm1">
+                                        System Stats
+                                    </button>
+                                </h2>
+                                <div id="adm1" class="accordion-collapse collapse" data-bs-parent="#accAdmin">
+                                    <div class="accordion-body small text-muted">
+                                        High-level overview of hospital performance.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#adm2">
+                                        User Management
+                                    </button>
+                                </h2>
+                                <div id="adm2" class="accordion-collapse collapse" data-bs-parent="#accAdmin">
+                                    <div class="accordion-body small text-muted">
+                                        Manage accounts for all roles (Doctors, Staff, Patients).
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold small" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#adm3">
+                                        Reports & Settings
+                                    </button>
+                                </h2>
+                                <div id="adm3" class="accordion-collapse collapse" data-bs-parent="#accAdmin">
+                                    <div class="accordion-body small text-muted">
+                                        Generate analytical reports and configure global system settings.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reception Dashboard - HMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    <style>
+        /* Sidebar Styles for Desktop */
+        @media (min-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+                padding-top: 1rem;
+                background: white;
+                border-right: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .main-content {
+                margin-left: 280px;
+            }
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .nav-link i {
+            width: 24px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-light bg-white d-lg-none border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary"></i> <span class="fw-bold text-primary">BetaCMS</span>
+            </a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold text-primary"><i class="fas fa-heartbeat me-2"></i>HMS</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+            <!-- Desktop Logo -->
+            <div class="d-none d-lg-flex align-items-center gap-2 px-4 mb-4">
+                <i class="fas fa-heartbeat text-primary fa-2x"></i>
+                <h4 class="fw-bold text-primary mb-0">BetaCMS</h4>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="{% url 'reception_dashboard' %}" class="nav-link active">
+                        <i class="fas fa-th-large me-2"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'reception_appointments' %}" class="nav-link">
+                        <i class="fas fa-calendar-check me-2"></i> Appointments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'reception_patients' %}" class="nav-link">
+                        <i class="fas fa-user-injured me-2"></i> Patients
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'reception_emergency' %}" class="nav-link text-danger fw-bold">
+                        <i class="fas fa-ambulance me-2"></i> Emergency
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'reception_messages' %}"
+                        class="nav-link d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-envelope me-2"></i> Messages</span>
+                        {% if unread_messages_count > 0 %}
+                        <span class="badge bg-danger rounded-pill">{{ unread_messages_count }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-auto p-4 border-top">
+                <a href="{% url 'logout' %}"
+                    class="d-flex align-items-center text-danger text-decoration-none bg-danger-subtle p-3 rounded-3">
+                    <i class="fas fa-sign-out-alt me-3"></i>
+                    <span class="fw-bold">Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content min-vh-100 pt-5 pt-lg-0">
+        <div class="container-fluid p-4">
+
+            <!-- Top Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                <div>
+                    <h2 class="fw-bold mb-1">Reception Dashboard</h2>
+                    <p class="text-muted">Overview of hospital activities for today.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <div class="rounded-circle bg-primary-subtle p-3 text-primary">
+                                <i class="fas fa-calendar-day fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0">{{ today_appointments_count }}</h3>
+                                <p class="text-muted mb-0">Today's Appts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <div class="rounded-circle bg-success-subtle p-3 text-success">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0">{{ total_patients_count }}</h3>
+                                <p class="text-muted mb-0">Total Patients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <div class="rounded-circle bg-warning-subtle p-3 text-warning">
+                                <i class="fas fa-clock fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0">{{ pending_appointments_count }}</h3>
+                                <p class="text-muted mb-0">Pending Appts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <div class="rounded-circle bg-info-subtle p-3 text-info">
+                                <i class="fas fa-user-md fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0">{{ available_doctors_count }}</h3>
+                                <p class="text-muted mb-0">Doctors</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <div class="rounded-circle bg-danger-subtle p-3 text-danger">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0">{{ unread_messages_count }}</h3>
+                                <p class="text-muted mb-0">Unread Messages</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Appointments Table -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Recent Appointments</h5>
+                    <a href="{% url 'reception_appointments' %}"
+                        class="btn btn-outline-primary btn-sm rounded-pill px-3">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in recent_appointments %}
+                                <tr>
+                                    <td class="ps-4 fw-semibold">{{ appt.patient.full_name }}</td>
+                                    <td>Dr. {{ appt.doctor.full_name }}</td>
+                                    <td>
+                                        <div class="fw-bold">{{ appt.appointment_date }}</div>
+                                        <small class="text-muted">{{ appt.appointment_time }}</small>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="badge {% if appt.status == 'Scheduled' %}bg-primary-subtle text-primary{% elif appt.status == 'Completed' %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-secondary{% endif %}">
+                                            {{ appt.status }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill">Edit</a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-muted">No recent appointments found.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Recent Messages</h5>
+                    <a href="{% url 'reception_messages' %}"
+                        class="btn btn-outline-primary btn-sm rounded-pill px-3">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Sender</th>
+                                    <th>Subject</th>
+                                    <th>Received</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for msg in recent_messages %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-semibold">{{ msg.name }}</div>
+                                        <small class="text-muted">{{ msg.email }}</small>
+                                    </td>
+                                    <td>{{ msg.subject }}</td>
+                                    <td><small class="text-muted">{{ msg.received_at|date:"M d, H:i" }}</small></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">No new messages.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

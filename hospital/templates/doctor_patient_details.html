@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ patient.full_name }} - Patient Details</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    <style>
+        .nav-pills .nav-link {
+            color: var(--text-dark);
+            border-radius: 50rem;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+
+        <!-- Back Button -->
+        <a href="{% url 'doctor_patients' %}" class="text-decoration-none text-muted mb-4 d-inline-block">
+            <i class="fas fa-arrow-left me-2"></i> Back to Patients
+        </a>
+
+        <!-- Patient Header -->
+        <div class="d-flex align-items-center gap-4 mb-5">
+            <img src="https://ui-avatars.com/api/?name={{ patient.full_name }}&background=random&color=fff&size=128"
+                class="rounded-circle shadow" width="100" height="100" alt="Patient">
+            <div>
+                <h2 class="fw-bold mb-1">{{ patient.full_name }}</h2>
+                <div class="d-flex gap-3 text-muted">
+                    <span><i class="fas fa-venus-mars me-1"></i> {{ patient.gender }}</span>
+                    <span><i class="fas fa-birthday-cake me-1"></i> {{ patient.age }} years</span>
+                    <span><i class="fas fa-id-card me-1"></i> ID: #{{ patient.patient_id }}</span>
+                </div>
+            </div>
+            <div class="ms-auto">
+                <a href="{% url 'add_prescription' %}?patient_id={{ patient.patient_id }}"
+                    class="btn btn-primary rounded-pill px-4">
+                    <i class="fas fa-plus me-2"></i> New Prescription
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="row g-4">
+            <!-- Basic Info Column -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 fw-bold">Contact Information</div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                            <li>
+                                <div class="small text-muted">Phone Number</div>
+                                <div class="fw-medium">{{ patient.phone|default:"Not Provided" }}</div>
+                            </li>
+                            <li>
+                                <div class="small text-muted">Email Address</div>
+                                <div class="fw-medium">{{ patient.user.email|default:"Not Provided" }}</div>
+                            </li>
+                            <li>
+                                <div class="small text-muted">Address</div>
+                                <div class="fw-medium">{{ patient.address|default:"Not Provided" }}</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 fw-bold">Recent Vitals</div>
+                    <div class="card-body">
+                        <div class="alert alert-info border-0 mb-0">
+                            <i class="fas fa-info-circle me-2"></i> Vitals records feature coming soon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Column -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm min-vh-50">
+                    <div class="card-header bg-white p-3 border-bottom-0">
+                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="pills-history-tab" data-bs-toggle="pill"
+                                    data-bs-target="#pills-history" type="button" role="tab">Medical History</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-appointments-tab" data-bs-toggle="pill"
+                                    data-bs-target="#pills-appointments" type="button" role="tab">Appointments</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-prescriptions-tab" data-bs-toggle="pill"
+                                    data-bs-target="#pills-prescriptions" type="button"
+                                    role="tab">Prescriptions</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-labs-tab" data-bs-toggle="pill"
+                                    data-bs-target="#pills-labs" type="button" role="tab">Lab Results</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="pills-tabContent">
+
+                            <!-- Medical History -->
+                            <div class="tab-pane fade show active" id="pills-history" role="tabpanel">
+                                {% if history %}
+                                <div class="timeline">
+                                    {% for record in history %}
+                                    <div
+                                        class="border-start border-3 border-primary ps-4 action-item pb-4 position-relative">
+                                        <div class="position-absolute top-0 start-0 translate-middle bg-primary rounded-circle"
+                                            style="width: 12px; height: 12px;"></div>
+                                        <div class="text-muted small mb-1">{{ record.visit_date }}</div>
+                                        <h5 class="fw-bold">{{ record.diagnosis }}</h5>
+                                        <p class="text-muted">{{ record.treatment }}</p>
+                                        {% if record.notes %}
+                                        <div class="bg-light p-3 rounded small mt-2">
+                                            <strong>Notes:</strong> {{ record.notes }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <div class="text-center py-5 text-muted">
+                                    <i class="fas fa-notes-medical fa-3x mb-3 text-secondary-subtle"></i>
+                                    <p>No medical history recorded.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Appointments -->
+                            <div class="tab-pane fade" id="pills-appointments" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Reason</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appt in appointments %}
+                                            <tr>
+                                                <td>{{ appt.appointment_date }}</td>
+                                                <td>{{ appt.appointment_time }}</td>
+                                                <td>{{ appt.reason }}</td>
+                                                <td><span class="badge bg-secondary-subtle text-secondary">{{
+                                                        appt.status }}</span></td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="4" class="text-center p-4 text-muted">No appointments
+                                                    found.</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Prescriptions -->
+                            <div class="tab-pane fade" id="pills-prescriptions" role="tabpanel">
+                                {% if prescriptions %}
+                                <div class="list-group list-group-flush">
+                                    {% for rx in prescriptions %}
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between">
+                                            <h6 class="fw-bold text-primary">{{ rx.medicine_name }}</h6>
+                                            <small class="text-muted">{{ rx.created_at|date:"M d, Y" }}</small>
+                                        </div>
+                                        <div class="small">
+                                            <span class="me-3"><strong>Dosage:</strong> {{ rx.dosage }}</span>
+                                            <span class="me-3"><strong>Freq:</strong> {{ rx.frequency }}</span>
+                                            <span><strong>Duration:</strong> {{ rx.duration }}</span>
+                                        </div>
+                                        <div class="small text-muted mt-1">{{ rx.instructions }}</div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <div class="text-center py-5 text-muted">
+                                    <p>No prescriptions found.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Lab Results -->
+                            <div class="tab-pane fade" id="pills-labs" role="tabpanel">
+                                {% if lab_results %}
+                                <div class="list-group list-group-flush">
+                                    {% for res in lab_results %}
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between">
+                                            <h6 class="fw-bold">{{ res.request.test_name }}</h6>
+                                            <small class="text-muted">{{ res.recorded_at|date:"M d, Y" }}</small>
+                                        </div>
+                                        <div class="bg-light p-3 rounded mt-2">
+                                            <pre class="mb-0 small"
+                                                style="white-space: pre-wrap; font-family: inherit;">{{ res.result_value }}</pre>
+                                        </div>
+                                        {% if res.remarks %}
+                                        <div class="small text-muted mt-2"><strong>Remarks:</strong> {{ res.remarks }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <div class="text-center py-5 text-muted">
+                                    <p>No lab results found.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

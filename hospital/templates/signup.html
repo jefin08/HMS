@@ -1,0 +1,300 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration - HMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="static/css/theme.css">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        .signup-container {
+            max-width: 900px;
+        }
+
+        .signup-card {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body class="bg-light d-flex align-items-center min-vh-100 py-5"
+    style="background: url('static/images/Gemini_Generated_Image_6a0i526a0i526a0i.png') no-repeat center center/cover;">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fas fa-heartbeat text-primary fa-lg"></i>
+                <span class="text-primary fw-bold">BetaCMS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="login.html" class="btn btn-outline-primary rounded-pill px-4">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-white" style="opacity: 0.4;"></div>
+
+    <div class="container signup-container position-relative z-1">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card glass shadow-lg animate-fade-up signup-card">
+                    <div class="row g-0">
+                        <!-- Left Panel: Info -->
+                        <div
+                            class="col-lg-4 bg-primary bg-opacity-75 text-white p-5 d-flex flex-column justify-content-center text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-user-plus fa-4x mb-3"></i>
+                                <h2 class="fw-bold">Join BetaCMS</h2>
+                                <p class="opacity-75">Create your patient account to manage appointments, view medical
+                                    records, and more.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <p class="small mb-0">Already have an account?</p>
+                                <a href="login.html" class="btn btn-sm btn-outline-light rounded-pill mt-2 px-4">Login
+                                    Here</a>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Form -->
+                        <div class="col-lg-8 bg-white p-5">
+                            <h3 class="fw-bold text-primary mb-2">Patient Registration</h3>
+                            <p class="text-muted mb-4 small">Please fill in your details to create an account.</p>
+
+                            {% if messages %}
+                            <div class="mb-3">
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <form method="POST" action="{% url 'signup' %}">
+                                {% csrf_token %}
+
+                                <div class="row g-3">
+                                    <!-- Personal Info -->
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" name="full_name" id="full_name"
+                                                placeholder="John Doe" required>
+                                            <label for="full_name">Full Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="tel" class="form-control" name="phone" id="phone"
+                                                placeholder="1234567890">
+                                            <label for="phone">Phone Number</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="number" class="form-control" name="age" id="age"
+                                                placeholder="25" min="0" max="150">
+                                            <label for="age">Age</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <select class="form-select" name="gender" id="gender" required>
+                                                <option value="" disabled selected>Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <label for="gender">Gender</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" name="address" id="address"
+                                                placeholder="123 Main St">
+                                            <label for="address">Address</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Account Info -->
+                                    <div class="col-12 mt-4">
+                                        <h6 class="text-uppercase text-muted fw-bold small border-bottom pb-2">Account
+                                            Details</h6>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" name="email" id="email"
+                                                placeholder="name@example.com" required>
+                                            <label for="email">Email Address</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="password" class="form-control" name="password" id="password"
+                                                placeholder="Password" required>
+                                            <label for="password">Password</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="password" class="form-control" name="confirm_password"
+                                                id="confirm_password" placeholder="Confirm Password" required>
+                                            <label for="confirm_password">Confirm Password</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password Strength Indicator -->
+                                    <div class="col-12" id="password-requirements" style="display: none;">
+                                        <div class="p-3 bg-light rounded border">
+                                            <p class="mb-2 small fw-bold text-muted">Password Requirements:</p>
+                                            <ul class="list-unstyled mb-0 small text-muted">
+                                                <li id="req-length"><i class="far fa-circle me-2"></i>At least 6
+                                                    characters</li>
+                                                <li id="req-upper"><i class="far fa-circle me-2"></i>One uppercase
+                                                    letter (A-Z)</li>
+                                                <li id="req-lower"><i class="far fa-circle me-2"></i>One lowercase
+                                                    letter (a-z)</li>
+                                                <li id="req-special"><i class="far fa-circle me-2"></i>One special
+                                                    character (!@#...)</li>
+                                                <li id="req-match"><i class="far fa-circle me-2"></i>Passwords match
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-grid mt-4">
+                                    <button type="submit" id="submitBtn"
+                                        class="btn btn-primary py-3 fw-bold rounded-pill shadow-sm" disabled>
+                                        Create Account
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordInput = document.getElementById('password');
+            const confirmInput = document.getElementById('confirm_password');
+            const submitBtn = document.getElementById('submitBtn');
+            const reqsDiv = document.getElementById('password-requirements');
+
+            const reqs = {
+                length: { el: document.getElementById('req-length'), regex: /.{6,}/ },
+                upper: { el: document.getElementById('req-upper'), regex: /[A-Z]/ },
+                lower: { el: document.getElementById('req-lower'), regex: /[a-z]/ },
+                special: { el: document.getElementById('req-special'), regex: /[!@#$%^&*(),.?":{}|<>]/ }
+            };
+            const matchEl = document.getElementById('req-match');
+
+            function showReqs() {
+                reqsDiv.style.display = 'block';
+            }
+
+            function hideReqs() {
+                // Small delay to check if focus moved to the other password field
+                setTimeout(() => {
+                    if (document.activeElement !== passwordInput && document.activeElement !== confirmInput) {
+                        reqsDiv.style.display = 'none';
+                    }
+                }, 100);
+            }
+
+            passwordInput.addEventListener('focus', showReqs);
+            confirmInput.addEventListener('focus', showReqs);
+
+            passwordInput.addEventListener('blur', hideReqs);
+            confirmInput.addEventListener('blur', hideReqs);
+
+            function validate() {
+                const pwd = passwordInput.value;
+                const confirm = confirmInput.value;
+                let allValid = true;
+
+                // Check Regex Requirements
+                for (const key in reqs) {
+                    const req = reqs[key];
+                    const icon = req.el.querySelector('i');
+
+                    if (req.regex.test(pwd)) {
+                        req.el.classList.remove('text-muted', 'text-danger');
+                        req.el.classList.add('text-success');
+                        icon.className = 'fas fa-check-circle me-2';
+                    } else {
+                        req.el.classList.remove('text-success');
+                        req.el.classList.add('text-muted'); // Or text-danger if you want to be strict immediately
+                        icon.className = 'far fa-circle me-2';
+                        allValid = false;
+                    }
+                }
+
+                // Check Match
+                const matchIcon = matchEl.querySelector('i');
+                if (pwd && pwd === confirm) {
+                    matchEl.classList.remove('text-muted', 'text-danger');
+                    matchEl.classList.add('text-success');
+                    matchIcon.className = 'fas fa-check-circle me-2';
+                } else {
+                    matchEl.classList.remove('text-success');
+                    matchEl.classList.add('text-muted');
+                    matchIcon.className = 'far fa-circle me-2';
+                    allValid = false;
+                }
+
+                // Enable/Disable Submit
+                submitBtn.disabled = !allValid;
+            }
+
+            passwordInput.addEventListener('input', validate);
+            confirmInput.addEventListener('input', validate);
+        });
+    </script>
+
+</body>
+
+</html>

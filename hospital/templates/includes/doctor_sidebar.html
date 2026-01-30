@@ -1,0 +1,66 @@
+<div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold text-primary"><i class="fas fa-heartbeat me-2"></i>HMS</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column h-100">
+        <!-- Desktop Logo -->
+        <div class="d-none d-lg-flex align-items-center gap-2 px-4 mb-4">
+            <i class="fas fa-heartbeat text-primary fa-2x"></i>
+            <h4 class="fw-bold text-primary mb-0">BetaCMS</h4>
+        </div>
+
+        <ul class="nav flex-column mb-auto">
+            <li class="nav-item">
+                <a href="{% url 'doctor_dashboard' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_dashboard' %}active{% endif %}">
+                    <i class="fas fa-user-md me-2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_emergency' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_emergency' %}active{% endif %}">
+                    <i class="fas fa-heart-broken me-2"></i> Emergency List
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_appointments' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_appointments' %}active{% endif %}">
+                    <i class="fas fa-calendar-check me-2"></i> Appointments
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_patients' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_patients' or request.resolver_match.url_name == 'doctor_patient_details' %}active{% endif %}">
+                    <i class="fas fa-users me-2"></i> My Patients
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_prescriptions' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_prescriptions' or request.resolver_match.url_name == 'add_prescription' %}active{% endif %}">
+                    <i class="fas fa-prescription-bottle-alt me-2"></i> Prescriptions
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_lab_reports' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_lab_reports' or request.resolver_match.url_name == 'add_lab_request' %}active{% endif %}">
+                    <i class="fas fa-microscope me-2"></i> Lab Reports
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'doctor_leave_request' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'doctor_leave_request' %}active{% endif %}">
+                    <i class="fas fa-calendar-minus me-2"></i> Leave Requests
+                </a>
+            </li>
+        </ul>
+
+        <div class="mt-auto p-4 border-top">
+            <a href="{% url 'logout' %}"
+                class="d-flex align-items-center text-danger text-decoration-none bg-danger-subtle p-3 rounded-3">
+                <i class="fas fa-sign-out-alt me-3"></i>
+                <span class="fw-bold">Logout</span>
+            </a>
+        </div>
+    </div>
+</div>

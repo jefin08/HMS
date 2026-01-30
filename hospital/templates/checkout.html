@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - BetaCMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    <style>
+        .checkout-container {
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .credit-card .chip {
+            width: 50px;
+            height: 35px;
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary fa-lg"></i>
+                <span class="fw-bold text-primary">BetaCMS Payment Gateway</span>
+            </a>
+            <div class="ms-auto flex-shrink-0">
+                <span class="text-muted small me-2"><i class="fas fa-lock me-1"></i> Secure Connection</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container checkout-container">
+
+        <!-- Steps -->
+        <div class="d-flex justify-content-center mb-5">
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                    style="width: 32px; height: 32px;"><i class="fas fa-check"></i></div>
+                <span class="ms-2 fw-medium">Appointment Details</span>
+            </div>
+            <div class="mx-3 text-muted">----------</div>
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                    style="width: 32px; height: 32px;">2</div>
+                <span class="ms-2 fw-bold text-primary">Payment</span>
+            </div>
+            <div class="mx-3 text-muted">----------</div>
+            <div class="d-flex align-items-center text-muted">
+                <div class="rounded-circle border d-flex align-items-center justify-content-center"
+                    style="width: 32px; height: 32px;">3</div>
+                <span class="ms-2">Success</span>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Order Summary -->
+            <div class="col-md-5 order-md-2">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-primary fw-bold">Order Summary</span>
+                    <span class="badge bg-primary rounded-pill">1</span>
+                </h4>
+                <ul class="list-group mb-3 shadow-sm border-0">
+                    <li class="list-group-item d-flex justify-content-between lh-sm p-3">
+                        <div>
+                            <h6 class="my-0">Doctor Consultation</h6>
+                            <small class="text-muted">Dr. {{ payment.appointment.doctor.full_name }}</small>
+                            <div class="small text-muted mt-1">{{ payment.appointment.appointment_date|date:"D, M d" }}
+                            </div>
+                        </div>
+                        <span class="text-muted">₹{{ payment.amount }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between p-3 bg-light">
+                        <div class="text-success">
+                            <h6 class="my-0">Promo Code</h6>
+                            <small>EXAMPLECODE</small>
+                        </div>
+                        <span class="text-success">-₹0.00</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between p-3 fw-bold">
+                        <span>Total (INR)</span>
+                        <strong>₹{{ payment.amount }}</strong>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Payment Form -->
+            <div class="col-md-7 order-md-1">
+                <h4 class="mb-3 fw-bold">Payment Method</h4>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <div class="d-block my-3">
+                                <div class="form-check custom-radio mb-2">
+                                    <input id="credit" name="payment_method" type="radio" class="form-check-input"
+                                        value="Credit Card" checked>
+                                    <label class="form-check-label fw-medium" for="credit">Credit card</label>
+                                </div>
+                                <div class="form-check custom-radio mb-2">
+                                    <input id="debit" name="payment_method" type="radio" class="form-check-input"
+                                        value="Debit Card">
+                                    <label class="form-check-label fw-medium" for="debit">Debit card</label>
+                                </div>
+                                <div class="form-check custom-radio">
+                                    <input id="upi" name="payment_method" type="radio" class="form-check-input"
+                                        value="UPI">
+                                    <label class="form-check-label fw-medium" for="upi">UPI / Net Banking</label>
+                                </div>
+                            </div>
+
+                            <div class="row gy-3 mt-3">
+                                <div class="col-md-6">
+                                    <label for="cc-name" class="form-label">Name on card</label>
+                                    <input type="text" class="form-control" id="cc-name" placeholder="" required>
+                                    <small class="text-muted">Full name as displayed on card</small>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="cc-number" class="form-label">Credit card number</label>
+                                    <input type="text" class="form-control" id="cc-number" placeholder="" required>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="cc-expiration" class="form-label">Expiration</label>
+                                    <input type="text" class="form-control" id="cc-expiration" placeholder="" required>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="cc-cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cc-cvv" placeholder="" required>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <button class="btn btn-primary btn-lg w-100 py-3 fw-bold" type="submit">
+                                <i class="fas fa-lock me-2"></i> Pay ₹{{ payment.amount }}
+                            </button>
+
+                            <div class="text-center mt-3">
+                                <a href="{% url 'patient_appointments' %}"
+                                    class="text-decoration-none text-muted small">Cancel Payment</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center text-muted mb-5 small">
+        &copy; 2026 BetaCMS Hospital. All Rights Reserved.
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

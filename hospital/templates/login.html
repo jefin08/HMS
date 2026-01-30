@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="static/css/theme.css">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-light d-flex align-items-center min-vh-100 overflow-hidden"
+    style="background: url('static/images/Gemini_Generated_Image_6a0i526a0i526a0i.png') no-repeat center center/cover; padding-top: 60px;">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fas fa-heartbeat text-primary fa-lg"></i>
+                <span class="text-primary fw-bold">BetaCMS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="login.html" class="btn btn-outline-primary rounded-pill px-4 active">Login</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="{% url 'signup' %}" class="btn btn-primary rounded-pill px-4">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay for background -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-white" style="opacity: 0.4;"></div>
+
+    <div class="container position-relative z-1">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="card glass shadow-lg animate-fade-up overflow-hidden">
+                    <form method="POST" class="row g-0">
+                        {% csrf_token %}
+
+
+                        <!-- Left Side: Branding & Roles -->
+                        <div
+                            class="col-md-6 p-5 border-end bg-white bg-opacity-25 d-flex flex-column justify-content-center">
+                            <div class="text-center mb-4">
+                                <a href="index.html"
+                                    class="text-decoration-none d-inline-flex align-items-center gap-2 mb-3">
+                                    <i class="fas fa-heartbeat text-primary fa-2x"></i>
+                                    <span class="h3 fw-bold text-primary mb-0">BetaCMS</span>
+                                </a>
+                                <h4 class="fw-bold">Welcome Back</h4>
+                                <p class="text-muted small">Sign in to continue to your dashboard</p>
+                            </div>
+
+                            <!-- Role Selection -->
+                            <div class="mb-3">
+                                <label
+                                    class="form-label small text-muted text-uppercase fw-bold w-100 text-center mb-3">Select
+                                    Role</label>
+                                <div class="row g-2">
+                                    <!-- Static Roles Visual Only -->
+                                    <div class="col-4">
+                                        <div class="p-2 border rounded text-center text-muted small bg-light">
+                                            <i class="fas fa-user-injured d-block mb-1"></i> Patient
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 border rounded text-center text-muted small bg-light">
+                                            <i class="fas fa-user-md d-block mb-1"></i> Doctor
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 border rounded text-center text-muted small bg-light">
+                                            <i class="fas fa-user-shield d-block mb-1"></i> Admin
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Inputs -->
+                        <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+
+                            <!-- Messages -->
+
+                            <!-- Django Messages -->
+                            {% if messages %}
+                            <div class="mb-3">
+                                {% for message in messages %}
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" name="email" id="email"
+                                    placeholder="name@example.com" required>
+                                <label for="email">Email address</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input type="password" class="form-control" name="password" id="password"
+                                    placeholder="Password" required>
+                                <label for="password">Password</label>
+                            </div>
+
+                            <div class="d-flex justify-content-end mb-4">
+                                <a href="reset_password.html" class="small text-primary text-decoration-none">Forgot
+                                    password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold text-white shadow-sm mb-4">
+                                <i class="fas fa-sign-in-alt me-2"></i> Sign In
+                            </button>
+
+                            <div class="text-center border-top pt-3">
+                                <p class="mb-0 text-muted small">Don't have an account? <a href="{% url 'signup' %}"
+                                        class="text-primary fw-bold text-decoration-none">Sign Up</a></p>
+                                <a href="index.html"
+                                    class="small text-muted mt-2 d-inline-block text-decoration-none"><i
+                                        class="fas fa-arrow-left me-1"></i> Back to Home</a>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Report</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            color: #dc3545;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Emergency Department Analysis</h1>
+    <p>Generated on: {% now "Y-m-d H:i" %}</p>
+
+    <h2>Overview</h2>
+    <ul>
+        <li><strong>Total Cases:</strong> {{ total_cases }}</li>
+        <li><strong>Open Cases:</strong> {{ open_cases }}</li>
+        <li><strong>Admitted:</strong> {{ admitted_cases }}</li>
+        <li><strong>Discharged:</strong> {{ discharged_cases }}</li>
+    </ul>
+
+    <h2>Active High Priority Cases</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Case ID</th>
+                <th>Patient</th>
+                <th>Triage</th>
+                <th>Concern</th>
+                <th>Time In</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for case in high_priority_cases %}
+            <tr>
+                <td>{{ case.case_id }}</td>
+                <td>{{ case.patient.full_name }}</td>
+                <td style="color: red; font-weight: bold;">{{ case.triage_level }}</td>
+                <td>{{ case.primary_concern }}</td>
+                <td>{{ case.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No active high priority cases.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>

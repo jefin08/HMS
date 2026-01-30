@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescriptions - Doctor Dashboard</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="static/css/theme.css">
+
+    <style>
+        /* Sidebar Styles for Desktop */
+        @media (min-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+                padding-top: 1rem;
+                background: white;
+                border-right: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .main-content {
+                margin-left: 280px;
+            }
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-light bg-white d-lg-none border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary"></i> <span class="fw-bold text-primary">BetaCMS</span>
+            </a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    {% include 'includes/doctor_sidebar.html' %}
+
+
+    <!-- Main Content -->
+    <main class="main-content min-vh-100 pt-5 pt-lg-0">
+        <div class="container-fluid p-4">
+
+            <!-- Top Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                <div>
+                    <h2 class="fw-bold mb-1">Prescriptions</h2>
+                    <p class="text-muted">Manage patient medications and records</p>
+                </div>
+                <a href="{% url 'add_prescription' %}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    <i class="fas fa-plus me-2"></i> New Prescription
+                </a>
+            </div>
+
+            <!-- Prescriptions Table -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Date</th>
+                                    <th>Patient</th>
+                                    <th>Medicine</th>
+                                    <th>Dosage / Freq</th>
+                                    <th>Instructions</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for rx in prescriptions %}
+                                <tr>
+                                    <td class="ps-4 text-nowrap">{{ rx.created_at|date:"M d, Y" }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="avatar-circle bg-primary-subtle text-primary fw-bold"
+                                                style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                                {{ rx.patient.full_name|slice:":1" }}
+                                            </div>
+                                            <span class="fw-semibold">{{ rx.patient.full_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-dark">{{ rx.medicine_name }}</td>
+                                    <td>
+                                        <div>{{ rx.dosage }}</div>
+                                        <div class="small text-muted">{{ rx.frequency }} - {{ rx.duration }}</div>
+                                    </td>
+                                    <td class="small text-muted text-truncate" style="max-width: 200px;">
+                                        {{ rx.instructions }}
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-sm btn-light text-primary rounded-circle"
+                                            title="Print/View">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="fas fa-file-prescription fa-3x mb-3 text-secondary-subtle"></i>
+                                        <p>No prescriptions issued yet.</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

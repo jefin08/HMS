@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            /* Extremely wide custom size to accommodate many columns */
+            size: 60cm 40cm;
+            margin: 1cm;
+        }
+
+        body {
+            font-family: Helvetica, sans-serif;
+            font-size: 9px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            table-layout: fixed;
+            /* Fixed layout prevents PISA calculation errors */
+        }
+
+        th,
+        td {
+            border: 0.5px solid #666;
+            padding: 2px;
+            font-size: 8px;
+            text-align: left;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-all;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .null {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Database Backup: {{ title }}</h1>
+    <p>Generated: {% now "Y-m-d H:i:s" %}</p>
+
+    <table>
+        <thead>
+            <tr>
+                {% for field in fields %}
+                <th width="{{ col_width }}">{{ field }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data_rows %}
+            <tr>
+                {% for cell in row %}
+                <td>{{ cell }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>

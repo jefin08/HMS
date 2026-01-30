@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HMS</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="static/css/theme.css">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* Sidebar Styles for Desktop */
+        @media (min-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+                padding-top: 1rem;
+                background: white;
+                border-right: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .main-content {
+                margin-left: 280px;
+            }
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-light" x-data>
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-light bg-white d-lg-none border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary"></i> <span class="fw-bold text-primary">BetaCMS</span>
+            </a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold text-primary"><i class="fas fa-heartbeat me-2"></i>HMS</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+            <!-- Desktop Logo -->
+            <div class="d-none d-lg-flex align-items-center gap-2 px-4 mb-4">
+                <i class="fas fa-heartbeat text-primary fa-2x"></i>
+                <h4 class="fw-bold text-primary mb-0">BetaCMS</h4>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="{% url 'admin_dashboard' %}" class="nav-link active">
+                        <i class="fas fa-tachometer-alt me-2"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_emergency' %}" class="nav-link">
+                        <i class="fas fa-chart-pie me-2"></i> Emergency Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_leave_management' %}" class="nav-link">
+                        <i class="fas fa-calendar-times me-2"></i> Leave Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_users' %}" class="nav-link">
+                        <i class="fas fa-users-cog me-2"></i> User Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_appointments' %}" class="nav-link">
+                        <i class="fas fa-calendar-alt me-2"></i> All Appointments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_doctor_schedule_list' %}" class="nav-link">
+                        <i class="fas fa-clock me-2"></i> Doctor Schedules
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_reports' %}" class="nav-link">
+                        <i class="fas fa-chart-line me-2"></i> Reports & Logs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_backup' %}" class="nav-link">
+                        <i class="fas fa-database me-2"></i> Backup Center
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_settings' %}" class="nav-link">
+                        <i class="fas fa-cogs me-2"></i> Settings
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-auto p-4 border-top">
+                <a href="{% url 'logout' %}"
+                    class="d-flex align-items-center text-danger text-decoration-none bg-danger-subtle p-3 rounded-3">
+                    <i class="fas fa-sign-out-alt me-3"></i>
+                    <span class="fw-bold">Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content min-vh-100 pt-5 pt-lg-0">
+        <div class="container-fluid p-4">
+
+            <!-- Top Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                <div>
+                    <h2 class="fw-bold mb-1">System Overview</h2>
+                    <p class="text-muted">Welcome, Administrator.</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Emergency Alerts Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light position-relative rounded-circle shadow-sm" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"
+                            style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                            {% if notifications %}
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                                <span class="visually-hidden">Alerts</span>
+                            </span>
+                            {% endif %}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-0"
+                            style="width: 350px; max-height: 400px; overflow-y: auto;">
+                            <li
+                                class="p-3 bg-danger text-white fw-bold d-flex justify-content-between align-items-center">
+                                <span>Emergency Alerts</span>
+                                <small style="opacity: 0.8">{{ notifications.count }} Active</small>
+                            </li>
+                            {% for case in notifications %}
+                            <li>
+                                <a class="dropdown-item p-3 border-bottom d-flex gap-3 align-items-start" href="#">
+                                    <div class="rounded-circle bg-danger-subtle p-2 d-flex align-items-center justify-content-center"
+                                        style="width: 32px; height: 32px; flex-shrink: 0;">
+                                        <i class="fas fa-heart-broken text-danger"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-1 text-wrap fw-bold text-danger" style="font-size: 0.9rem;">
+                                            Emergency #{{ case.case_id }}
+                                        </p>
+                                        <div class="mb-1">
+                                            <span class="badge bg-danger">Triage: {{ case.triage_level }}</span>
+                                        </div>
+                                        <small class="text-dark d-block text-wrap fw-semibold">
+                                            {{ case.primary_concern }}
+                                        </small>
+                                        <small class="text-muted d-block text-wrap">
+                                            Patient: {{ case.patient.full_name }} ({{ case.gender }}, {{ case.age }})
+                                        </small>
+                                        <div class="text-secondary mt-1" style="font-size: 0.75rem;">
+                                            <i class="far fa-clock me-1"></i> {{ case.created_at|timesince }} ago
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li class="p-4 text-center text-muted">
+                                <i class="fas fa-check-circle fa-2x mb-2 text-success opacity-50"></i>
+                                <p class="mb-0 small">No active emergencies</p>
+                            </li>
+                            {% endfor %}
+                            <li><a class="dropdown-item text-center p-2 text-primary small fw-bold"
+                                    href="{% url 'admin_emergency' %}">Manage Emergencies</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-2 rounded-circle shadow-sm">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=333&color=fff"
+                            class="rounded-circle" width="40" height="40" alt="User">
+                    </div>
+                    <div class="d-none d-md-block text-end">
+                        <small class="d-block fw-bold text-dark">Administrator</small>
+                        <a href="{% url 'login' %}" class="text-danger small text-decoration-none">Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted small text-uppercase fw-bold mb-1">Total Doctors</p>
+                                    <h3 class="fw-bold mb-0">{{ total_doctors }}</h3>
+                                </div>
+                                <div class="rounded-circle bg-primary-subtle p-2 text-primary">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            </div>
+                            <div class="small text-success"><i class="fas fa-check-circle me-1"></i> Active Staff</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted small text-uppercase fw-bold mb-1">Total Patients</p>
+                                    <h3 class="fw-bold mb-0">{{ total_patients }}</h3>
+                                </div>
+                                <div class="rounded-circle bg-secondary-subtle p-2 text-secondary">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="small text-success"><i class="fas fa-arrow-up me-1"></i> 5 new today</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted small text-uppercase fw-bold mb-1">Appointments</p>
+                                    <h3 class="fw-bold mb-0">{{ total_appointments }}</h3>
+                                </div>
+                                <div class="rounded-circle bg-success-subtle p-2 text-success">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                            <div class="small text-muted">Total Records</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card glass border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted small text-uppercase fw-bold mb-1">Revenue</p>
+                                    <h3 class="fw-bold mb-0">₹{{ total_revenue }}</h3>
+                                </div>
+                                <div class="rounded-circle bg-warning-subtle p-2 text-warning">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="small text-success"><i class="fas fa-arrow-up me-1"></i> 8% from last month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Staff Table -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Medical Staff Directory</h5>
+                    <a href="{% url 'add_doctor' %}" class="btn btn-primary btn-sm rounded-pill px-3">Add New Doctor</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Name</th>
+                                    <th>ID</th>
+                                    <th>Specialization</th>
+                                    <th>Department</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doctor in doctors %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bg-primary-subtle rounded-circle p-2 text-primary">
+                                                <i class="fas fa-user-md"></i>
+                                            </div>
+                                            <span class="fw-semibold">{{ doctor.full_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-muted small">#{{ doctor.doctor_id }}</td>
+                                    <td>
+                                        <span class="badge bg-info-subtle text-info">
+                                            {{ doctor.specialization }}
+                                        </span>
+                                    </td>
+                                    <td>{{ doctor.department.name }}</td>
+
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">No doctors found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap JS + Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #eef2f7;
+            border-radius: 6px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #3498db;
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .status-Pending {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .status-Sent {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .status-Failed {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔔 Notification System Test</h1>
+
+        {% if messages %}
+        <div style="margin-bottom: 20px;">
+            {% for message in messages %}
+            <div style="padding: 10px; background: #d4edda; color: #155724; border-radius: 4px;">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="controls">
+            <h3>Simulate New Notification</h3>
+            <form method="POST" style="display: flex; gap: 10px; align-items: center;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create">
+
+                <select name="type">
+                    <option value="Appointment">Appointment</option>
+                    <option value="Lab">Lab Report</option>
+                    <option value="Prescription">Prescription</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+
+                <select name="channel">
+                    <option value="System">System In-App</option>
+                    <option value="SMS">SMS</option>
+                    <option value="Email">Email</option>
+                </select>
+
+                <input type="text" name="message" placeholder="Message content..." style="flex: 1;" required>
+
+                <button type="submit" class="btn btn-primary">Generate</button>
+            </form>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="send_all">
+                <button type="submit" class="btn btn-success">📨 Simulate Sending All Pending</button>
+            </form>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="clear">
+                <button type="submit" class="btn btn-danger">🗑️ Clear History</button>
+            </form>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Type</th>
+                    <th>Channel</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Sent Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for n in notifications %}
+                <tr>
+                    <td>{{ n.notification_id }}</td>
+                    <td>{{ n.user.email }}</td>
+                    <td>{{ n.notification_type }}</td>
+                    <td>{{ n.channel }}</td>
+                    <td>{{ n.message }}</td>
+                    <td><span class="status-{{ n.status }}">{{ n.status }}</span></td>
+                    <td>{{ n.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ n.sent_time|date:"Y-m-d H:i"|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #7f8c8d;">No notifications found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

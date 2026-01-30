@@ -1,0 +1,303 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor - HMS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* Sidebar Styles for Desktop */
+        @media (min-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+                padding-top: 1rem;
+                background: white;
+                border-right: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .main-content {
+                margin-left: 280px;
+            }
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-light" x-data>
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-light bg-white d-lg-none border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-heartbeat text-primary"></i> <span class="fw-bold text-primary">BetaCMS</span>
+            </a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold text-primary"><i class="fas fa-heartbeat me-2"></i>HMS</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+            <!-- Desktop Logo -->
+            <div class="d-none d-lg-flex align-items-center gap-2 px-4 mb-4">
+                <i class="fas fa-heartbeat text-primary fa-2x"></i>
+                <h4 class="fw-bold text-primary mb-0">BetaCMS</h4>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                        <i class="fas fa-tachometer-alt me-2"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_emergency' %}" class="nav-link">
+                        <i class="fas fa-chart-pie me-2"></i> Emergency Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_leave_management' %}" class="nav-link">
+                        <i class="fas fa-calendar-times me-2"></i> Leave Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_users' %}" class="nav-link active">
+                        <i class="fas fa-users-cog me-2"></i> User Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_appointments' %}" class="nav-link">
+                        <i class="fas fa-calendar-alt me-2"></i> All Appointments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_doctor_schedule_list' %}" class="nav-link">
+                        <i class="fas fa-clock me-2"></i> Doctor Schedules
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_reports' %}" class="nav-link">
+                        <i class="fas fa-chart-line me-2"></i> Reports & Logs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'admin_settings' %}" class="nav-link">
+                        <i class="fas fa-cogs me-2"></i> Settings
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-auto p-4 border-top">
+                <a href="{% url 'logout' %}"
+                    class="d-flex align-items-center text-danger text-decoration-none bg-danger-subtle p-3 rounded-3">
+                    <i class="fas fa-sign-out-alt me-3"></i>
+                    <span class="fw-bold">Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content min-vh-100 pt-5 pt-lg-0">
+        <div class="container p-4">
+            <!-- Top Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                <div>
+                    <h2 class="fw-bold mb-1">Edit Doctor Details</h2>
+                    <p class="text-muted">Update doctor information.</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <button class="btn btn-light position-relative rounded-circle shadow-sm" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"
+                            style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                            {% if notifications %}
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                                <span class="visually-hidden">Alerts</span>
+                            </span>
+                            {% endif %}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-0"
+                            style="width: 350px; max-height: 400px; overflow-y: auto;">
+                            <li
+                                class="p-3 bg-danger text-white fw-bold d-flex justify-content-between align-items-center">
+                                <span>Emergency Alerts</span>
+                                <small style="opacity: 0.8">{{ notifications.count|default:"0" }} Active</small>
+                            </li>
+                            {% if notifications %}
+                            {% for case in notifications %}
+                            <li>
+                                <a class="dropdown-item p-3 border-bottom d-flex gap-3 align-items-start" href="#">
+                                    <div class="rounded-circle bg-danger-subtle p-2 d-flex align-items-center justify-content-center"
+                                        style="width: 32px; height: 32px; flex-shrink: 0;">
+                                        <i class="fas fa-heart-broken text-danger"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-1 text-wrap fw-bold text-danger" style="font-size: 0.9rem;">
+                                            Emergency #{{ case.case_id }}
+                                        </p>
+                                        <div class="mb-1">
+                                            <span class="badge bg-danger">Triage: {{ case.triage_level }}</span>
+                                        </div>
+                                        <small class="text-dark d-block text-wrap fw-semibold">
+                                            {{ case.primary_concern }}
+                                        </small>
+                                        <small class="text-muted d-block text-wrap">
+                                            Patient: {{ case.patient.full_name }}
+                                        </small>
+                                        <div class="text-secondary mt-1" style="font-size: 0.75rem;">
+                                            <i class="far fa-clock me-1"></i> {{ case.created_at|timesince }} ago
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% endfor %}
+                            {% else %}
+                            <li class="p-4 text-center text-muted">
+                                <i class="fas fa-check-circle fa-2x mb-2 text-success opacity-50"></i>
+                                <p class="mb-0 small">No active emergencies</p>
+                            </li>
+                            {% endif %}
+                            <li><a class="dropdown-item text-center p-2 text-primary small fw-bold"
+                                    href="{% url 'admin_emergency' %}">Manage Emergencies</a></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-2 rounded-circle shadow-sm">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=333&color=fff"
+                            class="rounded-circle" width="40" height="40" alt="User">
+                    </div>
+                    <div class="d-none d-md-block text-end">
+                        <small class="d-block fw-bold text-dark">Administrator</small>
+                        <a href="{% url 'logout' %}" class="text-danger small text-decoration-none">Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-lg form-card">
+                        <div class="card-header bg-primary text-white p-4">
+                            <h4 class="mb-0 fw-bold">Edit Doctor Profile</h4>
+                        </div>
+                        <div class="card-body p-5">
+                            <form method="POST">
+                                {% csrf_token %}
+
+                                <h5 class="text-primary mb-3">Account Status</h5>
+                                <div class="mb-4">
+                                    <label class="form-label">Account Status</label>
+                                    <select name="status" class="form-select">
+                                        <option value="Active" {% if doctor.status %}selected{% endif %}>
+                                            Active
+                                        </option>
+
+                                        <option value="Inactive" {% if not doctor.status %}selected{% endif %}>
+                                            Inactive
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <hr class="text-muted my-4">
+
+                                <h5 class="text-primary mb-3">Profile Information</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    {{ doctor_form.full_name }}
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Specialization</label>
+                                        {{ doctor_form.specialization }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone</label>
+                                        {{ doctor_form.phone }}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Department</label>
+                                    {{ doctor_form.department }}
+                                </div>
+
+                                <h5 class="text-primary mb-3 mt-4">Configuration</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Slot Duration (mins)</label>
+                                        {{ doctor_form.slot_duration }}
+                                    </div>
+                                    <div class="col-md-6 d-flex align-items-center">
+                                        <div class="form-check mt-4">
+                                            {{ doctor_form.is_emergency_doctor }}
+                                            <label class="form-check-label ms-2" for="id_is_emergency_doctor">
+                                                Available for Emergency/Sundays
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Schedule Details (JSON)</label>
+                                    {{ doctor_form.schedule_details }}
+                                    <div class="form-text">Example: {"mon": "09:00-17:00", "wed": "10:00-14:00"}</div>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-3">
+                                    <a href="{% url 'admin_dashboard' %}"
+                                        class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+                                    <a href="{% url 'admin_manage_schedule' doctor.doctor_id %}"
+                                        class="btn btn-info rounded-pill px-4 text-white">Manage Schedule</a>
+                                    <button type="submit" class="btn btn-primary rounded-pill px-5">Save
+                                        Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

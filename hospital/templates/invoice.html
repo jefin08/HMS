@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #{{ payment.payment_id }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: sans-serif;
+        }
+
+        .invoice-container {
+            background: white;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            color: #0d6efd;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .invoice-details {
+            margin-top: 30px;
+        }
+
+        .table-custom th {
+            background-color: #f8f9fa;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                border: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-4 mb-4">
+            <div>
+                <div class="logo"><i class="fas fa-heartbeat"></i> BetaCMS Hospital</div>
+                <div class="text-muted mt-2">123 Health Avenue, Medical City</div>
+                <div class="text-muted">contact@betacms.com | +1 234 567 890</div>
+            </div>
+            <div class="text-end">
+                <div class="header-title">INVOICE</div>
+                <div class="text-muted mt-1">#INV-{{ payment.payment_id }}</div>
+                <div class="text-muted">Date: {{ payment.payment_date|date:"M d, Y" }}</div>
+            </div>
+        </div>
+
+        <!-- Bill To -->
+        <div class="row invoice-details mb-5">
+            <div class="col-6">
+                <h5 class="fw-bold text-primary">Bill To:</h5>
+                <h4 class="fw-bold mb-1">{{ payment.patient.full_name }}</h4>
+                <div class="text-muted">{{ payment.patient.address|default:"Address not provided" }}</div>
+                <div class="text-muted">{{ payment.patient.phone }}</div>
+                <div class="text-muted">{{ payment.patient.user.email }}</div>
+            </div>
+            <div class="col-6 text-end">
+                <h5 class="fw-bold text-primary">Payment Details:</h5>
+                <div class="mb-1"><span class="text-muted">Status:</span>
+                    <span class="badge bg-success">PAID</span>
+                </div>
+                <div class="mb-1"><span class="text-muted">Method:</span> {{ payment.payment_method }}</div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table class="table table-custom table-bordered mb-4">
+            <thead>
+                <tr>
+                    <th class="py-3">Description</th>
+                    <th class="py-3 text-end" style="width: 150px;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="py-3">
+                        <div class="fw-bold">{{ payment.service_name }}</div>
+                        {% if payment.appointment %}
+                        <div class="text-muted small">Appointment with Dr. {{ payment.appointment.doctor.full_name }} -
+                            {{ payment.appointment.department.name }}</div>
+                        {% endif %}
+                    </td>
+                    <td class="py-3 text-end fw-bold">₹{{ payment.amount }}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="text-end fw-bold py-3">Total</td>
+                    <td class="text-end fw-bold py-3 bg-light">₹{{ payment.amount }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- Footer -->
+        <div class="text-center text-muted mt-5 pt-4 border-top">
+            <p class="mb-1">Thank you for choosing BetaCMS Hospital.</p>
+            <small>This is a computer-generated invoice and does not require a physical signature.</small>
+        </div>
+
+        <!-- Print Button -->
+        <div class="text-center mt-4 no-print">
+            <button onclick="window.print()" class="btn btn-primary rounded-pill px-4 me-2">
+                Print / Save PDF
+            </button>
+            <button onclick="window.close()" class="btn btn-outline-secondary rounded-pill px-4">
+                Close
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>
